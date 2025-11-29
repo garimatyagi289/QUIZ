@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JavaScript Quiz Game</title>
+</head>
+<body>
+
+<script>
+// =============================
+// 1. Quiz Questions Array
+// =============================
+// Each question is an OBJECT containing a question and its answer.
+const quizQuestions = [
+    { question: "What is the capital of India?", answer: "delhi" },
+    { question: "What programming language runs in the browser?", answer: "javascript" },
+    { question: "How many days are there in a week?", answer: "7" },
+    { question: "What is the largest planet in our solar system?", answer: "jupiter" }
+];
+
+
+// =============================
+// 2. runQuiz() FUNCTION
+// =============================
+function runQuiz() {
+
+    // Score starts at zero
+    let score = 0;
+
+    // For loop to go through every question in the array
+    for (let i = 0; i < quizQuestions.length; i++) {
+
+        // Store the current question for easy use
+        let currentQuestion = quizQuestions[i].question;
+
+        // Prompt the user and take input
+        let userAnswer = prompt(currentQuestion);
+
+        // If user pressed cancel, stop the quiz
+        if (userAnswer === null) {
+            alert("Quiz cancelled!");
+            return; 
+        }
+
+        // Normalize input → lowercase + remove extra spaces
+        userAnswer = userAnswer.toLowerCase().trim();
+
+        // Check if the answer matches the correct answer
+        if (userAnswer === quizQuestions[i].answer) {
+            score++;    // Increase score for correct answer
+            alert("Correct! ✔");
+        } else {
+            alert("Wrong ❌\nCorrect Answer: " + quizQuestions[i].answer);
+        }
+    }
+
+    // After the quiz ends → show final score in console
+    console.log("========== QUIZ RESULT ==========");
+    console.log("Your Final Score: " + score + " out of " + quizQuestions.length);
+    console.log("=================================");
+
+    // Also show final score in alert
+    alert("Quiz Finished!\nYour Score: " + score + "/" + quizQuestions.length);
+}
+
+
+// =============================
+// 3. Start the Quiz
+// =============================
+runQuiz();
+</script>
+
+</body>
+</html>
